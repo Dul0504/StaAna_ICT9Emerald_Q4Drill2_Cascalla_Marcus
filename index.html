@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Q4 Drill 2</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <div class="page-wrap">
+
+    <header class="site-header">
+      <h1>&#9728; Heat Index Checker</h1>
+      <p class="subtitle">Determine how hot it <em>truly feels</em> based on air temperature and humidity</p>
+    </header>
+
+    <main class="main-card">
+
+      <details class="instructions-box" ontoggle="onInstructionsToggle(this)">
+        <summary>&#128209; How to Use This Tool</summary>
+        <div class="instructions-content">
+          <p>Follow these simple steps to check the heat index:</p>
+          <ol>
+            <li>Enter the <strong>air temperature</strong> in degrees Celsius (°C) in the first field.</li>
+            <li>Enter the <strong>relative humidity</strong> percentage (%) in the second field.</li>
+            <li>Click the <strong>"Calculate Heat Index"</strong> button to compute the result.</li>
+            <li>The result will show the <em>feels-like</em> temperature and a heat status level.</li>
+            <li>Refer to the reference table below for detailed status descriptions.</li>
+          </ol>
+          <p class="formula-note">
+            <strong>Formula Used:</strong> Heat Index = Temperature + (0.33 × Humidity) &minus; 4
+            <br />
+            <em>Source: National Oceanic and Atmospheric Administration (NOAA)</em>
+          </p>
+        </div>
+      </details>
+
+      <section class="input-section">
+        <h2>Enter Weather Data</h2>
+
+        <div class="field-group">
+          <label for="tempInput">Air Temperature (°C)</label>
+          <input
+            type="number"
+            id="tempInput"
+            placeholder="e.g. 30"
+            min="-10"
+            max="60"
+          />
+        </div>
+
+        <div class="field-group">
+          <label for="humInput">Relative Humidity (%)</label>
+          <input
+            type="number"
+            id="humInput"
+            placeholder="e.g. 65"
+            min="0"
+            max="100"
+          />
+        </div>
+
+        <button class="btn-calculate" onclick="calcHeatIndex()">
+          &#9654; Calculate Heat Index
+        </button>
+      </section>
+
+      <div class="result-box" id="resultBox">
+        <p id="hiValue" class="hi-value"></p>
+        <p id="hiStatus" class="hi-status"></p>
+        <p id="hiDesc" class="hi-desc"></p>
+      </div>
+
+      <section class="table-section">
+        <h2>Heat Index Reference Table</h2>
+        <p class="table-note">
+          The table below shows expected heat index ranges based on temperature and humidity combinations,
+          along with their corresponding status levels as defined by NOAA.
+        </p>
+        <div class="table-wrapper">
+          <table class="ref-table">
+            <thead>
+              <tr>
+                <th>Temp (°C)</th>
+                <th>Humidity (%)</th>
+                <th>Heat Index (°C)</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>20 – 24</td>
+                <td>30 – 50</td>
+                <td>≤ 27</td>
+                <td><span class="badge badge-comfortable">Comfortable / Cool</span></td>
+              </tr>
+              <tr>
+                <td>25 – 27</td>
+                <td>40 – 60</td>
+                <td>28 – 32</td>
+                <td><span class="badge badge-warm">Warm</span></td>
+              </tr>
+              <tr>
+                <td>28 – 31</td>
+                <td>50 – 70</td>
+                <td>33 – 37</td>
+                <td><span class="badge badge-hot">Hot</span></td>
+              </tr>
+              <tr>
+                <td>32 – 35</td>
+                <td>60 – 80</td>
+                <td>38 – 41</td>
+                <td><span class="badge badge-veryhot">Very Hot / Caution</span></td>
+              </tr>
+              <tr>
+                <td>36+</td>
+                <td>70 – 100</td>
+                <td>≥ 42</td>
+                <td><span class="badge badge-extreme">Extreme Heat / Danger</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+    </main>
+
+    <footer class="site-footer">
+      <p>
+        Source:
+        <a href="https://www.weather.gov/oun/safety-summer-heatindex" target="_blank">
+          NOAA &mdash; National Weather Service Heat Index
+        </a>
+        &nbsp;|&nbsp;
+        <a href="https://www.noaa.gov/" target="_blank">
+          National Oceanic and Atmospheric Administration (NOAA)
+        </a>
+      </p>
+      <p class="footer-formula">Formula: HI = Temperature + (0.33 &times; Humidity) &minus; 4</p>
+    </footer>
+
+  </div>
+  <script src="main.js"></script>
+</body>
+</html>
